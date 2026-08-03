@@ -252,7 +252,7 @@ export default function RegisterPage() {
             Open an Account
           </span>
           <h1 className="mt-4 text-4xl font-bold leading-[1.15] tracking-tight text-white">
-            Banking that's ready when you are.
+            Banking thats ready when you are.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-300">
             Every Renewpart account comes with a dedicated US account number,

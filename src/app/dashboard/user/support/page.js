@@ -19,7 +19,7 @@ import {
 
 /**
  * app/dashboard/user/support/page.js
- * Live chat with the Apex Global support team — one thread per member,
+ * Live chat with the Renewpart support team — one thread per member,
  * visible to any admin from /dashboard/admin/messages.
  *
  * The message list scrolls inside a height-bounded panel rather than
@@ -71,7 +71,7 @@ function MessageBubble({ message }) {
       >
         {!isMine && (
           <p className="mb-0.5 text-[11px] font-semibold text-blue-600">
-            {"ApexGlobal support" || "Support"}
+            Renewpart Support
           </p>
         )}
         <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
@@ -196,7 +196,7 @@ export default function SupportChatPage() {
           Support Chat
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Message the Apex Global support team directly — we typically reply
+          Message the Renewpart support team directly — we typically reply
           within one business day.
         </p>
       </div>

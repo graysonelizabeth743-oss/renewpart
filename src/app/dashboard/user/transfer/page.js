@@ -7,7 +7,6 @@ import {
   Send,
   Loader2,
   AlertCircle,
-  CheckCircle2,
   AlertTriangle,
   ShieldAlert,
   WifiOff,
@@ -282,7 +281,7 @@ export default function WireTransferPage() {
           Wire Transfer
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Send funds from your Apex Global account to another bank account.
+          Send funds from your Renewpart account to another bank account.
           Every transfer is reviewed by our team before it settles.
         </p>
       </div>
@@ -321,8 +320,8 @@ export default function WireTransferPage() {
           )}
           {result && (
             <Banner tone="success" icon={Clock}>
-              Transfer submitted and is now pending.Your available balance is on
-              hold at {formatCurrency(result.balanceAfter)} until it&rsquo;s
+              Transfer submitted and is now pending. Your available balance is
+              on hold at {formatCurrency(result.balanceAfter)} until it&rsquo;s
               reviewed.
             </Banner>
           )}

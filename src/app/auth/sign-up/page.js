@@ -37,9 +37,9 @@ function mapAuthError(error) {
     case "auth/email-already-in-use":
       return "An account already exists for this email address.";
     case "auth/invalid-email":
-      return "Enter a valid clearing email address.";
+      return "Enter a valid email address.";
     case "auth/weak-password":
-      return "Your access key must be at least 6 characters.";
+      return "Your password must be at least 6 characters.";
     default:
       return "We couldn't complete registration. Please try again.";
   }
@@ -134,7 +134,7 @@ export default function RegisterPage() {
       return;
     }
     if (form.password.length < 6) {
-      setError("Your access key must be at least 6 characters.");
+      setError("Your password must be at least 6 characters.");
       return;
     }
 
@@ -166,7 +166,7 @@ export default function RegisterPage() {
     const age = calculateAge(dateOfBirth);
     if (age === null || age < 18) {
       setError(
-        "You must be at least 18 years old to open a Apex Global account.",
+        "You must be at least 18 years old to open a Renewpart account.",
       );
       return;
     }
@@ -229,40 +229,44 @@ export default function RegisterPage() {
   return (
     <main className="min-h-screen bg-white lg:grid lg:grid-cols-2">
       {/* Left — brand / trust panel */}
-      <aside className="hidden lg:flex flex-col justify-between bg-[#0F172A] px-14 py-12">
-        <div className="flex items-center gap-2.5">
+      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-blue-600 px-14 py-12">
+        {/* Soft ambient glow accents */}
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl" />
+
+        <div className="relative flex items-center gap-2.5">
           <Image
             src="/icon.png"
-            alt="Apex Global"
+            alt="Renewpart"
             width={36}
             height={36}
             className="rounded-md"
           />
           <span className="text-lg font-bold tracking-tight text-white">
-            Apex Global
+            Renewpart
           </span>
         </div>
 
-        <div className="max-w-md">
-          <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">
-            Institutional Onboarding
+        <div className="relative max-w-md">
+          <span className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+            Open an Account
           </span>
           <h1 className="mt-4 text-4xl font-bold leading-[1.15] tracking-tight text-white">
-            Open an account built for capital that moves.
+            Banking that's ready when you are.
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-slate-400">
-            Every Apex Global account is provisioned with a dedicated US account
-            number, encrypted from the first keystroke.
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">
+            Every Renewpart account comes with a dedicated US account number,
+            encrypted from the first keystroke.
           </p>
         </div>
 
-        <ul className="space-y-4">
+        <ul className="relative space-y-4">
           {TRUST_POINTS.map((point) => {
             const Icon = point.icon;
             return (
               <li key={point.label} className="flex items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10">
-                  <Icon className="h-4 w-4 text-blue-400" aria-hidden="true" />
+                  <Icon className="h-4 w-4 text-blue-300" aria-hidden="true" />
                 </span>
                 <span className="text-sm text-slate-300">{point.label}</span>
               </li>
@@ -276,7 +280,7 @@ export default function RegisterPage() {
         aria-label={
           account
             ? "Account created successfully"
-            : "Create your Apex Global account"
+            : "Create your Renewpart account"
         }
         className="flex items-center justify-center px-6 py-16 sm:px-10"
       >
@@ -285,13 +289,13 @@ export default function RegisterPage() {
           <div className="mb-10 flex items-center gap-2.5 lg:hidden">
             <Image
               src="/icon.png"
-              alt="Apex Global"
+              alt="Renewpart"
               width={32}
               height={32}
               className="rounded-md"
             />
             <span className="text-lg font-bold tracking-tight text-[#0F172A]">
-              Apex Global
+              Renewpart
             </span>
           </div>
 
@@ -304,10 +308,10 @@ export default function RegisterPage() {
                 />
               </span>
               <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#0F172A]">
-                Account Provisioned
+                Your account is ready
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Your institutional profile has been created and secured. Your
+                Your Renewpart profile has been created and secured. Your
                 dedicated account number is below — keep it safe.
               </p>
 
@@ -341,17 +345,17 @@ export default function RegisterPage() {
                 href="/dashboard"
                 className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
               >
-                Enter Dashboard
+                Go to Dashboard
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           ) : (
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-                Institutional Onboarding
+                Open an Account
               </span>
               <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-                Open your account
+                Create your account
               </h2>
               <p className="mt-2 text-sm text-slate-600">
                 Already registered?{" "}
@@ -435,7 +439,7 @@ export default function RegisterPage() {
                       htmlFor="fullName"
                       className="text-xs font-semibold uppercase tracking-widest text-slate-500"
                     >
-                      Full / Entity Name
+                      Full Name
                     </label>
                     <FieldShell icon={User}>
                       <input
@@ -456,7 +460,7 @@ export default function RegisterPage() {
                       htmlFor="email"
                       className="text-xs font-semibold uppercase tracking-widest text-slate-500"
                     >
-                      Clearing Email
+                      Email
                     </label>
                     <FieldShell icon={Mail}>
                       <input
@@ -466,7 +470,7 @@ export default function RegisterPage() {
                         autoComplete="email"
                         value={form.email}
                         onChange={handleChange}
-                        placeholder="you@institution.com"
+                        placeholder="you@example.com"
                         className="w-full bg-transparent px-3 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none"
                       />
                     </FieldShell>
@@ -477,7 +481,7 @@ export default function RegisterPage() {
                       htmlFor="password"
                       className="text-xs font-semibold uppercase tracking-widest text-slate-500"
                     >
-                      Secure Access Key
+                      Password
                     </label>
                     <FieldShell icon={Lock}>
                       <input
@@ -494,7 +498,7 @@ export default function RegisterPage() {
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
                         aria-label={
-                          showPassword ? "Hide access key" : "Show access key"
+                          showPassword ? "Hide password" : "Show password"
                         }
                         className="text-slate-400 hover:text-slate-600 transition-colors"
                       >
@@ -548,7 +552,7 @@ export default function RegisterPage() {
                         htmlFor="gender"
                         className="text-xs font-semibold uppercase tracking-widest text-slate-500"
                       >
-                        Sex
+                        Gender
                       </label>
                       <FieldShell icon={Users}>
                         <select
@@ -733,10 +737,10 @@ export default function RegisterPage() {
                             className="h-4 w-4 animate-spin"
                             aria-hidden="true"
                           />
-                          Provisioning Account
+                          Creating Account
                         </>
                       ) : (
-                        "Create Secure Account"
+                        "Create Account"
                       )}
                     </button>
                   </div>

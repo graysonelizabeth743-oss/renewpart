@@ -30,7 +30,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 /**
  * components/user/Navbar.jsx
- * Responsive dashboard sidebar for Apex Global — clean, trustworthy
+ * Responsive dashboard sidebar for Renewpart — clean, trustworthy
  * corporate white theme.
  * Desktop (md+): fixed left column, w-64, full height.
  * Mobile (<md): top utility bar + sliding drawer with backdrop.
@@ -44,15 +44,15 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 const NAV_BLOCKS = [
   {
     type: "group",
-    label: "Core Ledger",
+    label: "Overview",
     items: [
       {
-        label: "Overview Dashboard",
+        label: "Dashboard",
         href: "/dashboard/user",
         icon: LayoutDashboard,
       },
       {
-        label: "Account Analytics",
+        label: "Accounts",
         href: "/dashboard/user/accounts",
         icon: BarChart3,
       },
@@ -66,16 +66,16 @@ const NAV_BLOCKS = [
   {
     type: "dropdown",
     id: "cards",
-    label: "Card Management",
+    label: "Cards",
     icon: CreditCard,
     items: [
       {
-        label: "Corporate Debit",
+        label: "Debit Card",
         href: "/dashboard/user/cards/debit",
         icon: Wallet,
       },
       {
-        label: "Credit Lines",
+        label: "Credit Card",
         href: "/dashboard/user/cards/credit",
         icon: CreditCard,
       },
@@ -84,11 +84,11 @@ const NAV_BLOCKS = [
   {
     type: "dropdown",
     id: "credit",
-    label: "Credit & Funding",
+    label: "Loans & Mortgages",
     icon: Landmark,
     items: [
       {
-        label: "Institutional Loans",
+        label: "Apply for a Loan",
         href: "/dashboard/user/loans/apply",
         icon: HandCoins,
       },
@@ -101,11 +101,11 @@ const NAV_BLOCKS = [
   },
   {
     type: "group",
-    label: "Move Capital",
+    label: "Payments",
     items: [
       { label: "Wire Transfers", href: "/dashboard/user/transfer", icon: Send },
       {
-        label: "Bill Pay & Settlement",
+        label: "Bill Pay",
         href: "/dashboard/user/billpay",
         icon: Receipt,
       },
@@ -124,7 +124,7 @@ const NAV_BLOCKS = [
   },
   {
     type: "group",
-    label: "System Control",
+    label: "Settings",
     items: [
       {
         label: "Settings & Security",
@@ -139,13 +139,13 @@ const MOCK_NOTIFICATIONS = [
   {
     id: "n1",
     title: "Tuition Grant Disbursement",
-    detail: "+$3,120.00 credited to Ledger Checking",
+    detail: "+$3,120.00 credited to Checking",
     time: "9:41 AM",
   },
   {
     id: "n2",
     title: "Campus Bookstore Terminal",
-    detail: "-$84.32 debited from Ledger Checking",
+    detail: "-$84.32 debited from Checking",
     time: "8:12 AM",
   },
   {
@@ -197,7 +197,7 @@ function NavLink({ item, pathname, onNavigate, indent = false, badgeCount = 0 })
 }
 
 /* ------------------------------------------------------------------ */
-/* Collapsible dropdown group (Card Management / Credit & Funding)    */
+/* Collapsible dropdown group (Cards / Loans & Mortgages)             */
 /* ------------------------------------------------------------------ */
 function NavDropdown({ block, pathname, onNavigate }) {
   const isActive = block.items.some((item) => item.href === pathname);
@@ -420,13 +420,13 @@ function BrandMark() {
     <div className="flex items-center gap-2.5">
       <Image
         src="/icon.png"
-        alt="Apex Global"
+        alt="Renewpart"
         width={32}
         height={32}
         className="h-8 w-8 rounded-md"
       />
       <span className="text-sm font-bold tracking-tight text-slate-900">
-        Apex Global
+        Renewpart
       </span>
     </div>
   );

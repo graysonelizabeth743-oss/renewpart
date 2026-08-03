@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ShieldCheck, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Personal Banking", href: "#personal-banking" },
-  { label: "Security Commitments", href: "#security" },
-  { label: "Institution", href: "#institution" },
+  { label: "Business Banking", href: "#treasury-services" },
+  { label: "Security", href: "#security" },
 ];
 
 /**
- * Navbar — fixed top navigation for Apex Global
+ * Navbar — fixed top navigation for Renewpart
  * Stack: Next.js + Tailwind CSS + lucide-react
  */
 export default function Navbar() {
@@ -23,10 +23,15 @@ export default function Navbar() {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2.5 shrink-0">
             <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-white">
-              <img src="/icon.png" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icon.png"
+                alt="Renewpart logo"
+                className="h-9 w-9 object-contain"
+              />
             </span>
             <span className="text-lg font-bold tracking-tight text-[#0F172A]">
-              Apex Global
+              Renewpart
             </span>
           </a>
 
@@ -91,12 +96,14 @@ export default function Navbar() {
             <div className="mt-3 flex flex-col gap-3 border-t border-slate-200 pt-4">
               <a
                 href="/auth/sign-in"
+                onClick={() => setOpen(false)}
                 className="px-3 text-sm font-medium text-slate-700"
               >
                 Sign In
               </a>
               <a
                 href="/auth/sign-up"
+                onClick={() => setOpen(false)}
                 className="mx-3 inline-flex items-center justify-center rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Open Account

@@ -1,57 +1,69 @@
 "use client";
 
-import { Landmark, Ship, ShieldCheck } from "lucide-react";
+import {
+  Landmark,
+  Smartphone,
+  ShieldCheck,
+  PiggyBank,
+} from "lucide-react";
 
 /**
- * AboutServices — institutional narrative + infrastructure imagery +
+ * AboutServices — institutional narrative + branch/product imagery +
  * core solutions grid, combined into one cohesive section.
  * Stack: Next.js + Tailwind CSS + lucide-react
  */
 const INFRASTRUCTURE_IMAGES = [
   {
-    id: "banking",
+    id: "branch",
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
-    alt: "Modern architectural glass skyscraper representing institutional financial power and banking headquarters",
-    caption: "Global Banking Operations",
+      "https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?auto=format&fit=crop&w=1200&q=80",
+    alt: "Modern bank branch interior with a advisor assisting a customer at a desk",
+    caption: "In-Branch Advisory",
   },
   {
-    id: "logistics",
+    id: "mobile",
     image:
-      "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1200&q=80",
-    alt: "Large modern commercial freight container ship transporting assets across global maritime supply chains",
-    caption: "Maritime Logistics Network",
+      "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1200&q=80",
+    alt: "Person checking their banking app on a smartphone",
+    caption: "Mobile & Online Banking",
   },
 ];
 
 const SERVICES = [
   {
-    id: "capital",
+    id: "everyday",
     icon: Landmark,
-    title: "Cross-Border Trade Finance",
+    title: "Everyday Checking",
     description:
-      "Letters of credit, automated multi-currency escrow accounts, and lines of credit optimized for international distribution.",
+      "No-fee checking with early direct deposit, free transfers between accounts, and a debit card that locks in one tap.",
   },
   {
-    id: "logistics",
-    icon: Ship,
-    title: "End-to-End Freight Custody",
+    id: "savings",
+    icon: PiggyBank,
+    title: "Savings That Grow",
     description:
-      "Programmatic tracking, secure maritime freight coordination, and verified asset protection from origin to delivery.",
+      "Competitive APY on every dollar, automatic round-up savings, and goal-based buckets so your money has a job to do.",
   },
   {
-    id: "compliance",
+    id: "digital",
+    icon: Smartphone,
+    title: "Banking On Your Terms",
+    description:
+      "Mobile check deposit, instant balance alerts, and a support team reachable by chat, phone, or in person.",
+  },
+  {
+    id: "security",
     icon: ShieldCheck,
-    title: "Institutional Risk Mitigation",
+    title: "Security You Can Verify",
     description:
-      "256-bit automated compliance auditing, real-time customs ledger clearings, and comprehensive cargo indemnification.",
+      "FDIC-insured deposits, 256-bit encryption, real-time fraud monitoring, and instant card freezing from the app.",
   },
 ];
 
 export default function AboutServices() {
   return (
     <section
-      aria-label="About Apex Global and core solutions"
+      aria-label="About Renewpart and core services"
       className="bg-white border-t border-[#E2E8F0]"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 sm:py-24">
@@ -59,32 +71,30 @@ export default function AboutServices() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-8 gap-x-16 items-start">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-              Integrated Capital &amp; Logistics
+              Personal &amp; Business Banking
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#0F172A] leading-[1.1]">
-              The financial engine behind global supply chains.
+              Banking that fits how people actually manage money.
             </h2>
           </div>
 
           <div className="space-y-5 lg:pt-2">
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Apex Global anchors cross-border trade at institutional scale,
-              combining multi-billion dollar banking liquidity with the
-              operational precision of frictionless asset movement. Capital and
-              cargo move on a single, unified ledger.
+              Renewpart brings straightforward checking, savings, and payments
+              together in one account — no fine print, no surprise fees, and
+              no waiting on hold to talk to someone who can actually help.
             </p>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              From letter-of-credit issuance to customs clearance, every stage
-              is underwritten by the same institutional-grade security standards
-              our banking partners have relied on for three decades of
-              continuous execution.
+              Every account is backed by the same security and compliance
+              standards our members have relied on for three decades, whether
+              you're managing a household budget or running payroll.
             </p>
           </div>
         </div>
 
         {/* ---------- Layer 2: Dual Split-Image Showcase ---------- */}
         <div
-          aria-label="Banking and logistics infrastructure"
+          aria-label="Branch and digital banking"
           className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-px bg-[#E2E8F0] border border-[#E2E8F0] rounded-xl overflow-hidden shadow-sm"
         >
           {INFRASTRUCTURE_IMAGES.map((item) => (
@@ -112,17 +122,19 @@ export default function AboutServices() {
 
         {/* ---------- Layer 3: Core Solutions Grid ---------- */}
         <div
-          aria-label="Core solutions"
-          className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 border-t border-[#E2E8F0]"
+          aria-label="Core services"
+          className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#E2E8F0]"
         >
           {SERVICES.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
                 key={service.id}
-                className={`px-0 sm:px-8 py-10 first:pl-0 last:pr-0 ${
-                  index !== 0 ? "sm:border-l border-[#E2E8F0]" : ""
-                } ${index !== 0 ? "border-t sm:border-t-0" : ""}`}
+                className={`px-0 sm:px-8 py-10 border-[#E2E8F0] ${
+                  index % 2 !== 0 ? "sm:border-l" : ""
+                } ${index >= 2 ? "border-t sm:border-t-0" : ""} ${
+                  index !== 0 ? "lg:border-l" : ""
+                } lg:border-t-0`}
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
                   <Icon

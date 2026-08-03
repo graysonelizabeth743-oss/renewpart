@@ -5,6 +5,7 @@ import HeroCarousel from "@/components/HeroCarousel";
 import AboutServices from "@/components/Aboutservice";
 import CustomerSatisfaction from "@/components/Customer";
 import Footer from "@/components/Footer";
+import StockTicker from "@/components/Stockticker";
 
 /**
  * ApexGlobalLanding — composes the standalone Navbar and Hero sections.
@@ -13,8 +14,12 @@ import Footer from "@/components/Footer";
 export default function ApexGlobalLanding() {
   return (
     <main className="min-h-screen bg-white font-sans antialiased">
+
       <Navbar />
+
       <HeroCarousel />
+       <StockTicker />
+
       <TrustCarousel />
       <Hero />
       <AboutServices />

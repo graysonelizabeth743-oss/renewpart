@@ -8,9 +8,10 @@ import { useAuth } from "@/context/AuthContext";
 /**
  * components/user/BottomNav.jsx
  * Mobile-only bottom tab bar (Home / Activity / Transfer / Cards /
- * Account), styled after common banking-app patterns: four plain
- * icon+label tabs plus an elevated, always-colored "Transfer" button
- * in the middle as the primary call-to-action.
+ * Account) — a floating "pill" bar rather than an edge-to-edge strip,
+ * with an elevated gradient FAB for the primary "Transfer" action and
+ * soft filled backgrounds (instead of a bare dot) marking the active
+ * tab, styled after the gradient brand system used on the auth pages.
  *
  * Desktop keeps the existing left sidebar (components/user/Navbar.jsx)
  * entirely as-is — this renders nothing at md and above.
@@ -21,9 +22,10 @@ import { useAuth } from "@/context/AuthContext";
  * iOS/Android notes:
  * - Fixed to the bottom in normal position (not inside a scrolling
  *   container) so it never gets clipped or double-scrolls.
- * - Padding includes `env(safe-area-inset-bottom)` so it clears the
- *   iPhone home-indicator on notched devices; resolves to 0 and is a
- *   no-op everywhere else, including Android.
+ * - Floats above the edge with its own margin, and that margin is
+ *   `max(0.75rem, env(safe-area-inset-bottom))` so it clears the
+ *   iPhone home-indicator on notched devices without leaving an
+ *   oversized gap on devices with no safe-area inset (incl. Android).
  * - Touch targets are all ≥44px tall (Apple HIG / Material minimum)
  *   and use `active:` press states instead of `hover:`, since hover
  *   has no meaning on a touchscreen and can otherwise leave a tab
@@ -34,6 +36,9 @@ import { useAuth } from "@/context/AuthContext";
  */
 
 const TAP_STYLE = { WebkitTapHighlightColor: "transparent" };
+const FLOAT_STYLE = {
+  marginBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+};
 
 const TABS = [
   {
@@ -91,26 +96,26 @@ function StandardTab({ tab, active }) {
       href={tab.href}
       aria-current={active ? "page" : undefined}
       style={TAP_STYLE}
-      className="flex min-w-[56px] flex-1 flex-col items-center justify-center gap-1 py-1.5 active:opacity-60 transition-opacity"
+      className="flex min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 active:scale-95 transition-transform"
     >
-      <Icon
-        className={`h-5.5 w-5.5 ${active ? "text-blue-600" : "text-slate-400"}`}
-        strokeWidth={active ? 2.25 : 2}
-        aria-hidden="true"
-      />
       <span
-        className={`text-[11px] leading-none ${
-          active ? "font-semibold text-blue-600" : "font-medium text-slate-500"
+        className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
+          active ? "bg-blue-600/10" : "bg-transparent"
+        }`}
+      >
+        <Icon
+          className={`h-5 w-5 ${active ? "text-blue-600" : "text-slate-400"}`}
+          strokeWidth={active ? 2.4 : 2}
+          aria-hidden="true"
+        />
+      </span>
+      <span
+        className={`text-[10px] leading-none ${
+          active ? "font-bold text-blue-600" : "font-medium text-slate-400"
         }`}
       >
         {tab.label}
       </span>
-      {active && (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0.5 h-1 w-1 rounded-full bg-blue-600"
-        />
-      )}
     </Link>
   );
 }
@@ -122,47 +127,47 @@ function AccountTab({ tab, active, avatarUrl, name }) {
       href={tab.href}
       aria-current={active ? "page" : undefined}
       style={TAP_STYLE}
-      className="flex min-w-[56px] flex-1 flex-col items-center justify-center gap-1 py-1.5 active:opacity-60 transition-opacity"
+      className="flex min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 active:scale-95 transition-transform"
     >
-      {avatarUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={avatarUrl}
-          alt=""
-          className={`h-5.5 w-5.5 rounded-full object-cover ring-2 ${
-            active ? "ring-blue-600" : "ring-transparent"
-          }`}
-        />
-      ) : initials ? (
-        <span
-          className={`flex h-5.5 w-5.5 items-center justify-center rounded-full text-[9px] font-bold ring-2 ${
-            active
-              ? "bg-blue-50 text-blue-700 ring-blue-600"
-              : "bg-slate-100 text-slate-500 ring-transparent"
-          }`}
-        >
-          {initials}
-        </span>
-      ) : (
-        <User
-          className={`h-5.5 w-5.5 ${active ? "text-blue-600" : "text-slate-400"}`}
-          strokeWidth={active ? 2.25 : 2}
-          aria-hidden="true"
-        />
-      )}
       <span
-        className={`text-[11px] leading-none ${
-          active ? "font-semibold text-blue-600" : "font-medium text-slate-500"
+        className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
+          active ? "bg-blue-600/10" : "bg-transparent"
+        }`}
+      >
+        {avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={avatarUrl}
+            alt=""
+            className={`h-6 w-6 rounded-full object-cover ring-2 ${
+              active ? "ring-blue-600" : "ring-transparent"
+            }`}
+          />
+        ) : initials ? (
+          <span
+            className={`flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-bold ${
+              active
+                ? "bg-blue-600 text-white"
+                : "bg-slate-200 text-slate-500"
+            }`}
+          >
+            {initials}
+          </span>
+        ) : (
+          <User
+            className={`h-5 w-5 ${active ? "text-blue-600" : "text-slate-400"}`}
+            strokeWidth={active ? 2.4 : 2}
+            aria-hidden="true"
+          />
+        )}
+      </span>
+      <span
+        className={`text-[10px] leading-none ${
+          active ? "font-bold text-blue-600" : "font-medium text-slate-400"
         }`}
       >
         {tab.label}
       </span>
-      {active && (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0.5 h-1 w-1 rounded-full bg-blue-600"
-        />
-      )}
     </Link>
   );
 }
@@ -174,18 +179,18 @@ function PrimaryTab({ tab, active }) {
       href={tab.href}
       aria-current={active ? "page" : undefined}
       style={TAP_STYLE}
-      className="relative flex min-w-[56px] flex-1 flex-col items-center justify-center gap-1 active:opacity-80 transition-opacity"
+      className="relative flex min-w-[56px] flex-1 flex-col items-center justify-center gap-1 active:scale-95 transition-transform"
     >
       <span
-        className={`-mt-7 flex h-13 w-13 items-center justify-center rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/30 ring-4 ring-white transition-transform ${
+        className={`-mt-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-blue-600 shadow-lg shadow-blue-900/30 ring-4 ring-white transition-transform ${
           active ? "scale-105" : ""
         }`}
       >
         <Icon className="h-5.5 w-5.5 text-white" aria-hidden="true" />
       </span>
       <span
-        className={`text-[11px] leading-none ${
-          active ? "font-semibold text-blue-600" : "font-medium text-slate-500"
+        className={`text-[10px] leading-none ${
+          active ? "font-bold text-blue-600" : "font-medium text-slate-500"
         }`}
       >
         {tab.label}
@@ -201,9 +206,10 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Primary"
-      className="print:hidden md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)]"
+      style={FLOAT_STYLE}
+      className="print:hidden md:hidden fixed inset-x-0 bottom-0 z-30 px-3"
     >
-      <div className="mx-auto flex max-w-lg items-end justify-around px-1">
+      <div className="mx-auto flex max-w-lg items-end justify-around rounded-3xl border border-slate-200/80 bg-white/90 px-1.5 pt-2 pb-1.5 shadow-[0_8px_30px_-6px_rgba(15,23,42,0.18)] backdrop-blur-xl">
         {TABS.map((tab) => {
           const active = tab.isActive(pathname);
           if (tab.primary) {

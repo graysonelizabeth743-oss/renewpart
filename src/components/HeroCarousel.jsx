@@ -4,38 +4,39 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
 
 /**
- * HeroCarousel — image-led hero carousel for Apex Global.
+ * HeroCarousel — image-led hero carousel for Renewpart.
  * Sits directly below the fixed Navbar, above the rest of the page content.
  * Stack: Next.js + Tailwind CSS + lucide-react
  */
 const SLIDES = [
   {
-    id: "stewardship",
+    id: "trusted-since-1994",
     image:
-      "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcREaYORjf7HPZL3jkWToH0dL5H0zxH4OtjDgFZTYxOUREkkKDucRu5PgACFgv4mIeejmnO-Gnj56HE74Tg",
+      "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=1600&q=80",
     imageAlt:
-      "Senior banking relationship manager smiling in a sunlit office, reviewing investment data on a tablet",
-    eyebrow: "Est. 1994 \u00b7 Institutional Trust",
-    headline: "Dedicated Financial Stewardship",
+      "Modern glass office building exterior representing institutional banking stability",
+    eyebrow: "Est. 1994 · FDIC Insured",
+    headline: "Banking built on three decades of trust",
     subheadline:
-      "For three decades, we have anchored educational institutional capital with unyielding security standards.",
+      "Renewpart anchors institutional and personal capital with bank-grade security, transparent fees, and advisors who actually pick up the phone.",
     primaryCta: { label: "Register", href: "/auth/sign-up" },
     secondaryCta: { label: "Login", href: "/auth/sign-in" },
   },
   {
     id: "student-capital",
     image:
-      "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQRXh4rqBs_lNaOsyRLq_ZYCvN6fCb22-rkc3s_FeR20igEe5XWUXuVs4FYWsuq4QlsOtvGCECQ6I_GHMo",
+      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=80",
     imageAlt:
-      "Banking advisor shaking hands with a student client across a conference table in a modern bank foyer",
-    eyebrow: "Personalized \u00b7 Education-First",
-    headline: "Building Tomorrow\u2019s Student Capital",
+      "Advisor and client reviewing finances together at a desk",
+    eyebrow: "No monthly fees · Education-first",
+    headline: "Accounts built for where you are now",
     subheadline:
-      "Personalized checking, specialized grants, and advisory services built precisely for the modern educational ecosystem.",
+      "Fee-free checking, education savings, and one-on-one advisory designed around real budgets, not brochures.",
     primaryCta: { label: "Register", href: "/auth/sign-up" },
     secondaryCta: { label: "Login", href: "/auth/sign-in" },
   },
 ];
+
 const AUTOPLAY_MS = 7000;
 
 export default function HeroCarousel() {
@@ -45,16 +46,14 @@ export default function HeroCarousel() {
   const count = SLIDES.length;
 
   const goTo = useCallback(
-    (index) => {
-      setActive(((index % count) + count) % count);
-    },
+    (index) => setActive(((index % count) + count) % count),
     [count],
   );
 
   const goNext = useCallback(() => goTo(active + 1), [active, goTo]);
   const goPrev = useCallback(() => goTo(active - 1), [active, goTo]);
 
-  // Autoplay with pause on hover/focus and prefers-reduced-motion respect
+  // Autoplay — pauses on hover/focus and respects prefers-reduced-motion
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -67,16 +66,23 @@ export default function HeroCarousel() {
     };
   }, [paused, goNext]);
 
+  // Keyboard navigation for the whole region
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowRight") goNext();
+    if (e.key === "ArrowLeft") goPrev();
+  };
+
   return (
     <section
-      aria-label="Featured highlights"
+      aria-roledescription="carousel"
+      aria-label="Renewpart highlights"
       className="relative w-full overflow-hidden bg-[#0F172A]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onKeyDown={handleKeyDown}
     >
-      {/* Fixed-height viewport that scales down smoothly on mobile sizes */}
       <div className="relative h-[600px] sm:h-[640px] lg:h-[700px]">
         {SLIDES.map((slide, index) => {
           const isActive = index === active;
@@ -84,15 +90,17 @@ export default function HeroCarousel() {
             <div
               key={slide.id}
               aria-hidden={!isActive}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${count}`}
               className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
                 isActive
                   ? "opacity-100 z-10"
                   : "opacity-0 z-0 pointer-events-none"
               }`}
             >
-              {/* Layout Container holding both Image and Text Absolute Base Layer */}
               <div className="relative w-full h-full flex items-center">
-                {/* Photograph — Pushed to layout background */}
+                {/* Photograph */}
                 <div className="absolute inset-0 w-full h-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -101,14 +109,12 @@ export default function HeroCarousel() {
                     className="h-full w-full object-cover object-center lg:object-[85%_center]"
                     loading={index === 0 ? "eager" : "lazy"}
                   />
-                  {/* Deep Scrim Layer: Enhances contrast dramatically over real photography */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/70 to-[#0F172A]/30 sm:bg-gradient-to-r sm:from-[#0F172A]/95 sm:via-[#0F172A]/75 sm:to-[#0F172A]/20" />
                 </div>
 
-                {/* Text Content Grid Overlay */}
+                {/* Text content */}
                 <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
                   <div className="max-w-2xl text-left">
-                    {/* Institutional Micro Eyebrow */}
                     <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-900/40 backdrop-blur-md px-4 py-1.5 shadow-inner">
                       <ShieldCheck className="h-4 w-4 text-blue-400" />
                       <span className="text-[11px] font-bold uppercase tracking-widest text-slate-200">
@@ -116,17 +122,14 @@ export default function HeroCarousel() {
                       </span>
                     </div>
 
-                    {/* Main Trust Headline */}
                     <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-sm">
                       {slide.headline}
                     </h2>
 
-                    {/* Description Copy */}
                     <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl drop-shadow-md">
                       {slide.subheadline}
                     </p>
 
-                    {/* Action Callouts */}
                     <div className="mt-8 flex flex-col sm:flex-row gap-4">
                       <a
                         href={slide.primaryCta.href}
@@ -150,7 +153,7 @@ export default function HeroCarousel() {
           );
         })}
 
-        {/* --- Navigation Arrows --- */}
+        {/* Arrows */}
         <button
           type="button"
           onClick={goPrev}
@@ -168,7 +171,7 @@ export default function HeroCarousel() {
           <ChevronRight className="h-6 w-6" />
         </button>
 
-        {/* --- Slide Indicators --- */}
+        {/* Indicators with autoplay progress */}
         <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3">
           {SLIDES.map((slide, index) => (
             <button
@@ -177,14 +180,19 @@ export default function HeroCarousel() {
               onClick={() => goTo(index)}
               aria-label={`Go to slide ${index + 1}: ${slide.headline}`}
               aria-current={index === active}
-              className="group relative h-3 w-3 rounded-full focus:outline-none"
+              className="group relative h-2.5 w-8 overflow-hidden rounded-full bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <span
-                className={`absolute inset-0 rounded-full border border-white/50 transition-all ${
+                className={`absolute inset-y-0 left-0 rounded-full bg-blue-500 transition-all ${
                   index === active
-                    ? "bg-blue-500 border-blue-400 scale-110 shadow-md shadow-blue-500/50"
-                    : "bg-transparent group-hover:bg-white/40"
+                    ? "w-full duration-[7000ms] ease-linear"
+                    : "w-0"
                 }`}
+                style={
+                  index === active && !paused
+                    ? { transitionProperty: "width" }
+                    : undefined
+                }
               />
             </button>
           ))}

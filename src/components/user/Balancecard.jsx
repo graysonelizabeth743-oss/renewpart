@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import {
-  ArrowDown,
   ArrowUp,
-  RefreshCw,
+  FileText,
+  Receipt,
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 
 /**
  * components/user/BalanceCard.jsx
- * Primary account balance card — wide royal-blue canvas with identity
+ * Primary account balance card — deep-blue gradient canvas with identity
  * header, live clock, headline balance, quick-action rails, and a
  * footer routing/status bar. Reads identity straight off AuthContext.
  * Type scale is mobile-first: every size starts small on narrow
@@ -100,13 +100,13 @@ export default function BalanceCard({ account }) {
   }, []);
 
   const quickActions = [
-    { label: "Receive", icon: ArrowDown, href: "/dashboard/user/statement" },
     { label: "Send", icon: ArrowUp, href: "/dashboard/user/transfer" },
-    { label: "Swap", icon: RefreshCw, href: "/dashboard/user/billpay" },
+    { label: "Pay Bills", icon: Receipt, href: "/dashboard/user/billpay" },
+    { label: "Statement", icon: FileText, href: "/dashboard/user/statement" },
   ];
 
   return (
-    <div className="rounded-2xl bg-[#1e29bb] p-5 sm:rounded-3xl sm:p-8">
+    <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#1E3A8A] to-[#1e29bb] p-5 shadow-xl shadow-blue-950/20 sm:rounded-3xl sm:p-8">
       {/* ---------------- Top header row ---------------- */}
       <div className="flex items-start justify-between gap-3">
         {/* Identity */}
@@ -184,7 +184,7 @@ export default function BalanceCard({ account }) {
       </div>
 
       {/* ---------------- Footer bar ---------------- */}
-      <div className="mt-5 flex flex-col gap-3 rounded-xl border border-white/5 bg-blue-800/40 p-3.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-4">
+      <div className="mt-5 flex flex-col gap-3 rounded-xl border border-white/5 bg-blue-950/40 p-3.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-4">
         {/* Account routing */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <ShieldCheck

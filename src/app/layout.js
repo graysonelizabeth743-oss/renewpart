@@ -6,7 +6,6 @@ const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -14,11 +13,11 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: {
-    default: "Apex Global",
-    template: "%s | Apex Global",
+    default: "Renewpart",
+    template: "%s | Renewpart",
   },
   description:
-    "Apex Global — secure digital banking for accounts, transfers, cards, and loans.",
+    "Renewpart — secure digital banking for accounts, transfers, cards, and loans.",
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",

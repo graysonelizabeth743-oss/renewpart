@@ -1540,7 +1540,7 @@ export async function sendChatMessage(userId, message) {
 
   const resolvedSenderName =
     (senderName || "").trim() ||
-    (senderRole === "admin" ? "Apex Global Support" : "Member");
+    (senderRole === "admin" ? "Renewpart Support" : "Member");
 
   await addDoc(collection(db, "chats", userId, "messages"), {
     senderUid,

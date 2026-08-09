@@ -20,8 +20,9 @@ const FOOTER_NAVIGATION = {
   support: [
     { name: "Help Center", href: "#" },
     { name: "System Status", href: "#" },
-    { name: "Contact Us", href: "#" },
+    { name: "renewpartcustomerservice@gmail.com", href: "#" },
     { name: "Financial Education", href: "#" },
+
   ],
   socials: [
     { name: "LinkedIn", href: "#", icon: FaLinkedinIn },

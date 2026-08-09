@@ -22,6 +22,7 @@ function mapAuthError(error) {
   switch (code) {
     case "auth/invalid-credential":
     case "auth/wrong-password":
+      return "This account has been restricted, please send a mail to the customer service."
     case "auth/user-not-found":
       return "That email and password combination doesn't match our records.";
     case "auth/invalid-email":
